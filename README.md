@@ -14,7 +14,7 @@
 ![Repo size](https://img.shields.io/github/repo-size/DoctorLai/yaml-json-converter)
 [![Open issues](https://img.shields.io/github/issues/DoctorLai/yaml-json-converter)](https://github.com/DoctorLai/yaml-json-converter/issues)
 [![Open PRs](https://img.shields.io/github/issues-pr/DoctorLai/yaml-json-converter)](https://github.com/DoctorLai/yaml-json-converter/pulls)
-![Node](https://img.shields.io/badge/node-%E2%89%A518-5FA04E?logo=node.js&logoColor=white)
+![Node](https://img.shields.io/badge/node-%5E20.19%20%7C%7C%20%5E22.13%20%7C%7C%20%3E%3D24-5FA04E?logo=node.js&logoColor=white)
 
 <!-- Community -->
 [![Stars](https://img.shields.io/github/stars/DoctorLai/yaml-json-converter?style=social)](https://github.com/DoctorLai/yaml-json-converter/stargazers)
@@ -38,8 +38,11 @@ type ever leaves your device.
 - **🌗 Dark mode** that remembers your preference.
 - **⇥ Tab support** — pressing <kbd>Tab</kbd> inserts spaces instead of moving focus.
 - **📱 Responsive** two-pane layout that stacks on small screens.
-- **🔒 Privacy-friendly** — no backend, no tracking, no data collection.
-- **🚀 Deploy easily** — `npm run build` then `npm run deploy` to GitHub Pages.
+- **🔒 Privacy-friendly** — no backend; your YAML and JSON never leave your
+  browser. The live site uses Google Analytics and AdSense; see
+  [Analytics and Ads](#analytics-and-ads).
+- **🚀 Automatic deployment** — every push to `main` is deployed to GitHub Pages
+  by the [Deploy workflow](./.github/workflows/deploy.yaml).
 
 ## Live Demo
 
@@ -51,7 +54,7 @@ Try it live: **[doctorlai.github.io/yaml-json-converter](https://doctorlai.githu
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) **18 or newer** (the version in
+- [Node.js](https://nodejs.org/) `^20.19.0 || ^22.13.0 || >=24` (the version in
   [`.nvmrc`](./.nvmrc) is recommended — run `nvm use`).
 
 ### Installation
@@ -93,7 +96,7 @@ Then open [http://localhost:5173/yaml-json-converter/](http://localhost:5173/yam
 | `npm run format`       | Check formatting with Prettier.                        |
 | `npm run format:fix`   | Auto-format the codebase with Prettier.                |
 | `npm run check`        | Run format + lint + coverage + build (the full gate).  |
-| `npm run deploy`       | Build and publish to GitHub Pages.                     |
+| `npm run deploy`       | Push a build to `gh-pages`; not used by the live site. |
 
 ## Internationalization
 
@@ -107,6 +110,30 @@ The entire UI is translated into **25 languages**:
 Translations live in [`src/lang/`](./src/lang/) — one JSON file per language.
 Want to add or improve a translation? See the
 [Adding a Translation](./CONTRIBUTING.md#adding-a-translation) guide.
+
+## Analytics and Ads
+
+Production builds add two Google scripts to the `<head>` of `index.html`: the
+[shared Google Analytics script](https://doctorlai.github.io/ga.js) for
+`doctorlai.github.io` and the Google AdSense loader. The deployed site and
+`npm run preview` include them; `npm run dev` does not. Configure them in
+[`site.config.json`](./site.config.json):
+
+| Key                      | Purpose                                                                 |
+| ------------------------ | ----------------------------------------------------------------------- |
+| `googleAnalyticsEnabled` | Load the shared Google Analytics script.                                |
+| `adsenseEnabled`         | Load Google AdSense.                                                    |
+| `adsenseClient`          | AdSense client ID (`ca-pub-` + 16 digits); required when AdSense is on. |
+
+Set a switch to `false` to remove that script; the two are independent. The
+build fails if a switch is not `true` or `false`, or if AdSense is enabled
+without a valid client ID. Changes reach the live site on the next deployment
+from `main`. See the [Privacy Policy](./PRIVACY.md) for what these services may
+collect.
+
+Google requires a certified consent message for visitors in the EEA, the UK,
+and Switzerland. Set it up in AdSense under **Privacy & messaging → European
+regulations**; the AdSense script shows it, so no code is needed here.
 
 ## Testing
 
@@ -123,8 +150,8 @@ On pull requests, a coverage summary is posted automatically as a comment.
 
 ## Tech Stack
 
-- **UI:** React 18
-- **Build tool:** Vite 6
+- **UI:** React 19
+- **Build tool:** Vite 8
 - **Parser:** js-yaml
 - **Testing:** Vitest + Testing Library (jsdom)
 - **Quality:** ESLint + Prettier

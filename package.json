@@ -23,7 +23,7 @@
   "license": "MIT",
   "author": "DoctorLai (https://github.com/doctorlai)",
   "engines": {
-    "node": ">=18"
+    "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
   },
   "scripts": {
     "dev": "vite",
@@ -41,7 +41,7 @@
     "add-version": "echo \"VITE_COMMIT_HASH=$(git rev-parse --short HEAD)\" > .env"
   },
   "dependencies": {
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.6.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -49,19 +49,19 @@
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
     "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@vitejs/plugin-react": "^6.1.2",
-    "@vitest/coverage-v8": "^5.1.0",
-    "eslint": "^10.13.0",
-    "eslint-config-prettier": "^10.1.8",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "gh-pages": "^6.3.0",
-    "globals": "^17.13.0",
-    "jsdom": "^29.1.1",
-    "prettier": "^3.9.10",
-    "vite": "^8.3.5",
-    "vitest": "^5.1.0"
+    "globals": "^17.15.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }
