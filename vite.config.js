@@ -1,16 +1,28 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { siteTags } from './src/siteTags.js';
 
 const pkg = JSON.parse(
   readFileSync(new URL('./package.json', import.meta.url), 'utf8')
+);
+const siteConfig = JSON.parse(
+  readFileSync(new URL('./site.config.json', import.meta.url), 'utf8')
 );
 const buildDate = new Date().toISOString().slice(0, 10);
 
 // Single source of truth for both the Vite build and the Vitest test runner.
 export default defineConfig({
   base: '/yaml-json-converter/',
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      // Production builds only, so local development is not tracked or served ads.
+      name: 'site-tags',
+      apply: 'build',
+      transformIndexHtml: () => siteTags(siteConfig),
+    },
+  ],
   build: {
     outDir: 'dist',
   },

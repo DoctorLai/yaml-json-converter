@@ -187,4 +187,14 @@ describe('App', () => {
     render(<App />);
     expect(screen.getByText(/v\d+\.\d+\.\d+/)).toBeInTheDocument();
   });
+
+  it('links to the privacy policy', () => {
+    render(<App />);
+    expect(
+      screen.getByRole('link', { name: 'Privacy Policy' })
+    ).toHaveAttribute(
+      'href',
+      'https://github.com/DoctorLai/yaml-json-converter/blob/main/PRIVACY.md'
+    );
+  });
 });

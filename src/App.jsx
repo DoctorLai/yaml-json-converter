@@ -244,6 +244,15 @@ export default function App() {
             GitHub
           </a>
         </p>
+        <p>
+          <a
+            href='https://github.com/DoctorLai/yaml-json-converter/blob/main/PRIVACY.md'
+            target='_blank'
+            rel='noopener noreferrer'
+          >
+            {t.privacyPolicy}
+          </a>
+        </p>
         <p className='version'>
           v{__APP_VERSION__} · {__BUILD_DATE__}
         </p>
