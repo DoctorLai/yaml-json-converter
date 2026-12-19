@@ -21,8 +21,8 @@ uphold it.
 
 ## Getting Started
 
-You will need [Node.js](https://nodejs.org/) **18 or newer** (the version in
-[`.nvmrc`](./.nvmrc) is recommended — run `nvm use`).
+You will need [Node.js](https://nodejs.org/) `^20.19.0 || ^22.13.0 || >=24`
+(the version in [`.nvmrc`](./.nvmrc) is recommended — run `nvm use`).
 
 ```bash
 # 1. Fork and clone the repository

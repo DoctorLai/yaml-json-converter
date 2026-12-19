@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Google Analytics, through the shared `doctorlai.github.io/ga.js` script, and
+  Google AdSense in production builds. Each can be switched on or off in
+  `site.config.json`, which also sets the AdSense client ID.
+
+### Changed
+
+- `PRIVACY.md` now describes the Google Analytics and AdSense scripts on the
+  live site.
+
+### Fixed
+
+- The Node.js requirement in `package.json` (`engines`), the README, and
+  `CONTRIBUTING.md` is now `^20.19.0 || ^22.13.0 || >=24`, which Vite 8,
+  ESLint 10, and jsdom 29 need. It previously said Node 18 or newer.
+- The README now says that pushes to `main` deploy the live site through
+  GitHub Actions; `npm run deploy` does not. It also lists React 19 and Vite 8.
+
 ## [1.1.0] - 2026-07-12
 
 ### Added
