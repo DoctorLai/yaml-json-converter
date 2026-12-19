@@ -131,6 +131,10 @@ without a valid client ID. Changes reach the live site on the next deployment
 from `main`. See the [Privacy Policy](./PRIVACY.md) for what these services may
 collect.
 
+Google requires a certified consent message for visitors in the EEA, the UK,
+and Switzerland. Set it up in AdSense under **Privacy & messaging → European
+regulations**; the AdSense script shows it, so no code is needed here.
+
 ## Testing
 
 Tests are written with [Vitest](https://vitest.dev/) and
