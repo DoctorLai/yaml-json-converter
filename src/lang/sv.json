@@ -1,5 +1,6 @@
 {
   "title": "YAML ↔ JSON-omvandlare",
+  "description": "Konvertera YAML till JSON och JSON till YAML gratis online. Konverteringen sker i din webbläsare, så din YAML och JSON laddas aldrig upp.",
   "language": "Språk",
   "convertToJson": "Konvertera till JSON →",
   "convertToYaml": "← Konvertera till YAML",

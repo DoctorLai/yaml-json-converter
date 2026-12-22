@@ -1,5 +1,6 @@
 {
   "title": "ตัวแปลง YAML ↔ JSON",
+  "description": "แปลง YAML เป็น JSON และ JSON เป็น YAML ออนไลน์ฟรี การแปลงทำงานในเบราว์เซอร์ของคุณ YAML และ JSON ของคุณจึงไม่ถูกอัปโหลด",
   "language": "ภาษา",
   "convertToJson": "แปลงเป็น JSON →",
   "convertToYaml": "← แปลงเป็น YAML",

@@ -1,5 +1,6 @@
 {
   "title": "YAML ↔ JSON Converter",
+  "description": "Converteer YAML naar JSON en JSON naar YAML, gratis en online. De conversie gebeurt in je browser, dus je YAML en JSON worden nooit geüpload.",
   "language": "Taal",
   "convertToJson": "Naar JSON converteren →",
   "convertToYaml": "← Naar YAML converteren",

@@ -88,6 +88,21 @@ describe('App', () => {
     });
     expect(localStorage.getItem('language')).toBe('fr');
     expect(screen.getByText(/Convertisseur YAML/i)).toBeInTheDocument();
+    expect(document.title).toBe('Convertisseur YAML ↔ JSON');
+    expect(location.pathname).toBe(`${import.meta.env.BASE_URL}fr/`);
+  });
+
+  it('shows a localized page in its own language, not the saved one', () => {
+    localStorage.setItem('language', 'de');
+    render(<App pageLanguage='fr' />);
+    expect(screen.getByText(/Convertisseur YAML/i)).toBeInTheDocument();
+  });
+
+  it('keeps the editors left-to-right in a right-to-left language', () => {
+    render(<App pageLanguage='ar' />);
+    expect(document.documentElement).toHaveAttribute('dir', 'rtl');
+    expect(screen.getByLabelText('YAML')).toHaveAttribute('dir', 'ltr');
+    expect(screen.getByLabelText('JSON')).toHaveAttribute('dir', 'ltr');
   });
 
   it('inserts two spaces when Tab is pressed in the YAML textarea', () => {

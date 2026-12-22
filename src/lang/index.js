@@ -123,3 +123,21 @@ export function getDirection(code) {
   const match = languages.find((l) => l.code === code);
   return match ? match.dir : 'ltr';
 }
+
+/**
+ * Get the path of a language's page below the site root. English is the root.
+ * @param {string} code
+ * @returns {string} For example "fr/", or "" for English.
+ */
+export function getLanguagePath(code) {
+  return code === DEFAULT_LANGUAGE ? '' : `${code}/`;
+}
+
+/**
+ * Get the language of a page such as "/yaml-json-converter/fr/" from its path.
+ * @param {string} pathname
+ * @returns {string | undefined} Undefined for the root page.
+ */
+export function getPageLanguage(pathname) {
+  return languages.find((l) => pathname.includes(`/${l.code}/`))?.code;
+}

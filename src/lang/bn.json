@@ -1,5 +1,6 @@
 {
   "title": "YAML ↔ JSON রূপান্তরকারী",
+  "description": "বিনামূল্যে অনলাইনে YAML থেকে JSON এবং JSON থেকে YAML এ রূপান্তর করুন। রূপান্তর আপনার ব্রাউজারেই হয়, তাই আপনার YAML ও JSON কখনও আপলোড হয় না।",
   "language": "ভাষা",
   "convertToJson": "JSON এ রূপান্তর করুন →",
   "convertToYaml": "← YAML এ রূপান্তর করুন",

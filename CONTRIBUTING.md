@@ -21,7 +21,7 @@ uphold it.
 
 ## Getting Started
 
-You will need [Node.js](https://nodejs.org/) `^20.19.0 || ^22.13.0 || >=24`
+You will need [Node.js](https://nodejs.org/) `^22.22.2 || ^24.15.0 || >=26`
 (the version in [`.nvmrc`](./.nvmrc) is recommended — run `nvm use`).
 
 ```bash
@@ -80,7 +80,8 @@ The UI is fully internationalized. Translations live in
    - add the `import` and an entry in the `translations` map, and
    - add an entry to the `languages` array with the native `name` and the text
      direction (`dir: 'rtl'` for right-to-left scripts, otherwise `'ltr'`).
-4. Run `npm run test` — the i18n consistency test should stay green.
+4. Update the language count in `tests/i18n.test.js` and the README, then run
+   `npm run test`.
 
 ## Commit & Pull Request Guidelines
 

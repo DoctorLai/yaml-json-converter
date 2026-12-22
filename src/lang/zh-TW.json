@@ -1,5 +1,6 @@
 {
   "title": "YAML ↔ JSON 轉換器",
+  "description": "免費線上將 YAML 轉換為 JSON，或將 JSON 轉換為 YAML。轉換全程在瀏覽器中完成，YAML 和 JSON 內容不會上傳。",
   "language": "語言",
   "convertToJson": "轉換為 JSON →",
   "convertToYaml": "← 轉換為 YAML",

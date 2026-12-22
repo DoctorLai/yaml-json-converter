@@ -14,14 +14,13 @@
 ![Repo size](https://img.shields.io/github/repo-size/DoctorLai/yaml-json-converter)
 [![Open issues](https://img.shields.io/github/issues/DoctorLai/yaml-json-converter)](https://github.com/DoctorLai/yaml-json-converter/issues)
 [![Open PRs](https://img.shields.io/github/issues-pr/DoctorLai/yaml-json-converter)](https://github.com/DoctorLai/yaml-json-converter/pulls)
-![Node](https://img.shields.io/badge/node-%5E20.19%20%7C%7C%20%5E22.13%20%7C%7C%20%3E%3D24-5FA04E?logo=node.js&logoColor=white)
+![Node](https://img.shields.io/badge/node-%5E22.22.2%20%7C%7C%20%5E24.15%20%7C%7C%20%3E%3D26-5FA04E?logo=node.js&logoColor=white)
 
 <!-- Community -->
 [![Stars](https://img.shields.io/github/stars/DoctorLai/yaml-json-converter?style=social)](https://github.com/DoctorLai/yaml-json-converter/stargazers)
 [![Forks](https://img.shields.io/github/forks/DoctorLai/yaml-json-converter?style=social)](https://github.com/DoctorLai/yaml-json-converter/network/members)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/yaml-json-converter?style=social)](https://github.com/DoctorLai/yaml-json-converter/watchers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/DoctorLai/yaml-json-converter)
 
 A simple, fast, **fully client-side** web tool to convert **YAML → JSON** and
 **JSON → YAML**. Built with React + Vite, it runs entirely in your browser —
@@ -54,7 +53,7 @@ Try it live: **[doctorlai.github.io/yaml-json-converter](https://doctorlai.githu
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) `^20.19.0 || ^22.13.0 || >=24` (the version in
+- [Node.js](https://nodejs.org/) `^22.22.2 || ^24.15.0 || >=26` (the version in
   [`.nvmrc`](./.nvmrc) is recommended — run `nvm use`).
 
 ### Installation
@@ -107,13 +106,19 @@ The entire UI is translated into **25 languages**:
 > Polski · Українська · Nederlands · ไทย · Bahasa Indonesia · فارسی · עברית ·
 > Svenska · Ελληνικά
 
+Each language has its own page, such as `/fr/`; English is at the root.
+`npm run build` writes them as static HTML with a translated title, description,
+and text, which search engines can read without running JavaScript, and lists
+them in `sitemap.xml`. The root page switches to the visitor's saved or browser
+language.
+
 Translations live in [`src/lang/`](./src/lang/) — one JSON file per language.
 Want to add or improve a translation? See the
 [Adding a Translation](./CONTRIBUTING.md#adding-a-translation) guide.
 
 ## Analytics and Ads
 
-Production builds add two Google scripts to the `<head>` of `index.html`: the
+Production builds add two Google scripts to the `<head>` of every page: the
 [shared Google Analytics script](https://doctorlai.github.io/ga.js) for
 `doctorlai.github.io` and the Google AdSense loader. The deployed site and
 `npm run preview` include them; `npm run dev` does not. Configure them in

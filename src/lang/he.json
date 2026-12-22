@@ -1,5 +1,6 @@
 {
   "title": "ממיר YAML ↔ JSON",
+  "description": "המרת YAML ל-JSON ו-JSON ל-YAML אונליין ובחינם. ההמרה מתבצעת בדפדפן שלך, ולכן ה-YAML וה-JSON שלך לעולם לא מועלים לשרת.",
   "language": "שפה",
   "convertToJson": "המר ל-JSON →",
   "convertToYaml": "← המר ל-YAML",

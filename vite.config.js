@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { defineConfig } from 'vite';
+import { defineConfig, runnerImport } from 'vite';
 import react from '@vitejs/plugin-react';
 import { siteTags } from './src/siteTags.js';
 
@@ -10,6 +10,11 @@ const siteConfig = JSON.parse(
   readFileSync(new URL('./site.config.json', import.meta.url), 'utf8')
 );
 const buildDate = new Date().toISOString().slice(0, 10);
+const define = {
+  'process.env': {},
+  __APP_VERSION__: JSON.stringify(pkg.version),
+  __BUILD_DATE__: JSON.stringify(buildDate),
+};
 
 // Single source of truth for both the Vite build and the Vitest test runner.
 export default defineConfig({
@@ -22,15 +27,28 @@ export default defineConfig({
       apply: 'build',
       transformIndexHtml: () => siteTags(siteConfig),
     },
+    {
+      // Runs last, so every page gets the final asset links and site tags.
+      // runnerImport cannot load stylesheets, so main.jsx imports App.css.
+      name: 'prerender',
+      apply: 'build',
+      enforce: 'post',
+      async generateBundle(_, bundle) {
+        const { module } = await runnerImport('./src/prerender.jsx', {
+          define,
+        });
+        const index = bundle['index.html'];
+        for (const file of module.prerender(index.source)) {
+          if (file.fileName === 'index.html') index.source = file.source;
+          else this.emitFile({ type: 'asset', ...file });
+        }
+      },
+    },
   ],
   build: {
     outDir: 'dist',
   },
-  define: {
-    'process.env': {},
-    __APP_VERSION__: JSON.stringify(pkg.version),
-    __BUILD_DATE__: JSON.stringify(buildDate),
-  },
+  define,
   test: {
     globals: true,
     environment: 'jsdom',
@@ -39,7 +57,8 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html', 'json', 'json-summary'],
       include: ['src/**/*.{js,jsx}'],
-      exclude: ['src/main.jsx'],
+      // The build runs prerender.jsx outside Vitest; Build.test.js tests it.
+      exclude: ['src/main.jsx', 'src/prerender.jsx'],
       thresholds: {
         lines: 80,
         statements: 80,

@@ -6,6 +6,7 @@ import {
   resolveLanguage,
   getTranslations,
   getDirection,
+  getPageLanguage,
 } from '../src/lang';
 import en from '../src/lang/en.json';
 
@@ -60,5 +61,11 @@ describe('i18n', () => {
     expect(getDirection('he')).toBe('rtl');
     expect(getDirection('en')).toBe('ltr');
     expect(getDirection('unknown')).toBe('ltr');
+  });
+
+  it('reads the language of a localized page from its URL path', () => {
+    expect(getPageLanguage('/yaml-json-converter/zh-TW/')).toBe('zh-TW');
+    expect(getPageLanguage('/yaml-json-converter/fr/index.html')).toBe('fr');
+    expect(getPageLanguage('/yaml-json-converter/')).toBeUndefined();
   });
 });

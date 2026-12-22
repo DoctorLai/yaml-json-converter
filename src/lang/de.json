@@ -1,5 +1,6 @@
 {
   "title": "YAML ↔ JSON Konverter",
+  "description": "Wandle YAML kostenlos online in JSON und JSON in YAML um. Die Umwandlung läuft in deinem Browser, deine YAML- und JSON-Daten werden nie hochgeladen.",
   "language": "Sprache",
   "convertToJson": "In JSON umwandeln →",
   "convertToYaml": "← In YAML umwandeln",
