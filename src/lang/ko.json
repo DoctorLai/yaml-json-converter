@@ -1,5 +1,6 @@
 {
   "title": "YAML ↔ JSON 변환기",
+  "description": "YAML을 JSON으로, JSON을 YAML로 온라인에서 무료로 변환하세요. 변환은 브라우저에서 이루어지므로 YAML과 JSON이 업로드되지 않습니다.",
   "language": "언어",
   "convertToJson": "JSON으로 변환 →",
   "convertToYaml": "← YAML로 변환",

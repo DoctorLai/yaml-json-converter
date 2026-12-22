@@ -1,5 +1,6 @@
 {
   "title": "Konverter YAML ↔ JSON",
+  "description": "Konversi YAML ke JSON dan JSON ke YAML secara online dan gratis. Konversi berjalan di browser Anda, sehingga YAML dan JSON Anda tidak pernah diunggah.",
   "language": "Bahasa",
   "convertToJson": "Konversi ke JSON →",
   "convertToYaml": "← Konversi ke YAML",

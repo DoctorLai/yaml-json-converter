@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-12-19_
+_Last updated: 2026-12-22_
 
 **YAML ↔ JSON Converter** is designed to be private by default. This document
 explains exactly what the application does and does not do with your data.
@@ -32,8 +32,9 @@ For convenience, the app stores the following in your browser's `localStorage`:
 | `yamlInput` | Remembers the contents of the YAML editor.  |
 | `jsonInput` | Remembers the contents of the JSON editor.  |
 
-This data never leaves your device and can be cleared at any time via your
-browser settings.
+This data never leaves your device, except that a page address such as `/fr/`
+shows the language to GitHub Pages and the Google services below. You can clear
+it at any time via your browser settings.
 
 ## Analytics and Advertising
 

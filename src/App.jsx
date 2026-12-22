@@ -1,10 +1,10 @@
-import './App.css';
 import { useState, useEffect, useRef } from 'react';
 import { convertYamlToJson, convertJsonToYaml } from './functions';
 import {
   languages,
   getTranslations,
   getDirection,
+  getLanguagePath,
   resolveLanguage,
 } from './lang';
 
@@ -22,7 +22,7 @@ const JSON_PLACEHOLDER = `{
   "hobbies": ["Reading", "Traveling", "Coding"]
 }`;
 
-export default function App() {
+export default function App({ pageLanguage }) {
   const [darkMode, setDarkMode] = useState(() => {
     // Load initial value from localStorage
     const saved = localStorage.getItem('darkMode');
@@ -30,6 +30,7 @@ export default function App() {
   });
 
   const [language, setLanguage] = useState(() => {
+    if (pageLanguage) return pageLanguage;
     const saved = localStorage.getItem('language');
     return resolveLanguage(saved || navigator.language);
   });
@@ -51,12 +52,13 @@ export default function App() {
     localStorage.setItem('darkMode', darkMode);
   }, [darkMode]);
 
-  // Persist the selected language and keep the document direction in sync
+  // Persist the selected language and keep the document in sync with it
   useEffect(() => {
     localStorage.setItem('language', language);
     document.documentElement.setAttribute('lang', language);
     document.documentElement.setAttribute('dir', dir);
-  }, [language, dir]);
+    document.title = t.title;
+  }, [language, dir, t.title]);
 
   // Persist the editor contents so they survive a page reload
   useEffect(() => {
@@ -73,6 +75,13 @@ export default function App() {
       if (copyResetTimer.current) clearTimeout(copyResetTimer.current);
     };
   }, []);
+
+  const changeLanguage = (code) => {
+    setLanguage(code);
+    // Move to the language's own URL so a reload keeps the choice.
+    const path = import.meta.env.BASE_URL + getLanguagePath(code);
+    history.replaceState(null, '', path);
+  };
 
   const toJson = () => {
     try {
@@ -143,7 +152,7 @@ export default function App() {
             {t.language}:{' '}
             <select
               value={language}
-              onChange={(e) => setLanguage(e.target.value)}
+              onChange={(e) => changeLanguage(e.target.value)}
               aria-label={t.language}
             >
               {languages.map((l) => (
@@ -175,6 +184,7 @@ export default function App() {
               placeholder={YAML_PLACEHOLDER}
               onKeyDown={(e) => handleTab(e, 'yaml')}
               aria-label='YAML'
+              dir='ltr'
               spellCheck='false'
             />
           </div>
@@ -198,6 +208,7 @@ export default function App() {
               placeholder={JSON_PLACEHOLDER}
               onKeyDown={(e) => handleTab(e, 'json')}
               aria-label='JSON'
+              dir='ltr'
               spellCheck='false'
             />
           </div>

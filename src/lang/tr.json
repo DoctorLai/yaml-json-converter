@@ -1,5 +1,6 @@
 {
   "title": "YAML ↔ JSON Dönüştürücü",
+  "description": "YAML'dan JSON'a ve JSON'dan YAML'a çevrimiçi ve ücretsiz dönüştür. Dönüştürme tarayıcında yapılır, YAML ve JSON içeriğin hiçbir sunucuya yüklenmez.",
   "language": "Dil",
   "convertToJson": "JSON'a Dönüştür →",
   "convertToYaml": "← YAML'a Dönüştür",

@@ -1,5 +1,6 @@
 {
   "title": "YAML ↔ JSON コンバーター",
+  "description": "YAML を JSON に、JSON を YAML に無料でオンライン変換できます。変換はブラウザ内で行われ、入力した YAML や JSON がアップロードされることはありません。",
   "language": "言語",
   "convertToJson": "JSON に変換 →",
   "convertToYaml": "← YAML に変換",

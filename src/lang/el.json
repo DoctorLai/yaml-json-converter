@@ -1,5 +1,6 @@
 {
   "title": "Μετατροπέας YAML ↔ JSON",
+  "description": "Μετατρέψτε YAML σε JSON και JSON σε YAML online και δωρεάν. Η μετατροπή γίνεται στο πρόγραμμα περιήγησής σας, οπότε τα YAML και JSON σας δεν μεταφορτώνονται ποτέ.",
   "language": "Γλώσσα",
   "convertToJson": "Μετατροπή σε JSON →",
   "convertToYaml": "← Μετατροπή σε YAML",

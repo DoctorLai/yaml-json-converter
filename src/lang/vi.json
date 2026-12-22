@@ -1,5 +1,6 @@
 {
   "title": "Trình chuyển đổi YAML ↔ JSON",
+  "description": "Chuyển đổi YAML sang JSON và JSON sang YAML trực tuyến miễn phí. Quá trình chuyển đổi chạy trong trình duyệt của bạn nên YAML và JSON không bao giờ được tải lên.",
   "language": "Ngôn ngữ",
   "convertToJson": "Chuyển sang JSON →",
   "convertToYaml": "← Chuyển sang YAML",
