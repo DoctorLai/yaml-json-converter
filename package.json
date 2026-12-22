@@ -41,7 +41,7 @@
     "add-version": "echo \"VITE_COMMIT_HASH=$(git rev-parse --short HEAD)\" > .env"
   },
   "dependencies": {
-    "js-yaml": "^5.6.0",
+    "js-yaml": "^5.6.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -53,15 +53,15 @@
     "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "gh-pages": "^6.3.0",
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
-    "prettier": "^3.10.2",
-    "vite": "^8.4.2",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2"
   }
 }
