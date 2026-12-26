@@ -37,8 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - YAML merge keys (`<<: *name`) are merged again. The js-yaml 5 upgrade had
   left a literal `"<<"` key in the JSON.
-- Text too large for the browser's `localStorage` no longer blanks the page. It
-  is just not remembered after a reload.
+- The page no longer goes blank when the browser blocks `localStorage` or the
+  text is too large for it. The text is just not remembered after a reload.
 - <kbd>Shift</kbd> + <kbd>Tab</kbd> now moves focus out of an editor instead of
   inserting spaces.
 - Browsers set to Hong Kong, Macau, or another Traditional Chinese locale now
