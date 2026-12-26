@@ -65,6 +65,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `npm audit`. None affected the published site. `@vitest/coverage-v8` now
   matches `vitest`.
 - The CI workflow's `GITHUB_TOKEN` is now read-only.
+- YAML whose aliases expand into more than about 50 million characters of JSON
+  is now rejected. A 400-byte file could freeze the page for over a minute.
+- The privacy and security policies now say that the Google scripts on the live
+  site share a page with the editors, and how to convert secrets without them.
 
 ## [1.1.0] - 2026-07-12
 

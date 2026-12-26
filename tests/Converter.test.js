@@ -57,4 +57,17 @@ describe('YAML ↔ JSON converter', () => {
     const parsed = JSON.parse(convertYamlToJson(yamlStr));
     expect(parsed.web).toEqual({ image: 'node', tty: false });
   });
+
+  it('refuses short YAML whose aliases expand into huge JSON', () => {
+    let nested = 'a0: &a0 [x, x, x, x, x, x, x, x, x, x]\n';
+    for (let i = 1; i < 7; i++) {
+      nested += `a${i}: &a${i} [${Array(10).fill(`*a${i - 1}`)}]\n`;
+    }
+    const longText = `a: &a ${'x'.repeat(100_000)}\nb: [${Array(1000).fill('*a')}]`;
+    const circular = 'a: &a\n  b: *a';
+
+    for (const yamlStr of [nested, longText, circular]) {
+      expect(() => convertYamlToJson(yamlStr)).toThrow(/too long to show/);
+    }
+  });
 });
