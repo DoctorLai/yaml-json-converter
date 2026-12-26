@@ -9,7 +9,8 @@ import { languages, getLanguagePath, getTranslations } from './lang';
 globalThis.localStorage = { getItem: () => null };
 
 // Returns a translated copy of the built index.html for every language, plus a
-// sitemap.xml listing them. The canonical link in index.html is the site root.
+// sitemap.xml listing them and the tutorial (docs/index.html). The canonical
+// link in index.html is the site root.
 export function prerender(indexHtml) {
   const dom = new JSDOM(indexHtml);
   const { document } = dom.window;
@@ -41,9 +42,10 @@ export function prerender(indexHtml) {
     return { fileName: `${path}index.html`, source: dom.serialize() };
   });
 
+  const urls = [...pages.map(({ url }) => url), `${siteUrl}docs/`];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(({ url }) => `  <url><loc>${url}</loc></url>`).join('\n')}
+${urls.map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}
 </urlset>
 `;
   return [...files, { fileName: 'sitemap.xml', source: sitemap }];

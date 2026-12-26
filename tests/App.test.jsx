@@ -119,6 +119,14 @@ describe('App', () => {
     expect(json.value).toBe('  ');
   });
 
+  it('leaves Shift+Tab to the browser so the keyboard can exit an editor', () => {
+    render(<App />);
+    const yaml = screen.getByLabelText('YAML');
+    // fireEvent returns false when the handler calls preventDefault.
+    expect(fireEvent.keyDown(yaml, { key: 'Tab', shiftKey: true })).toBe(true);
+    expect(yaml.value).toBe('');
+  });
+
   it('ignores non-Tab key presses', () => {
     render(<App />);
     const yaml = screen.getByLabelText('YAML');
@@ -196,6 +204,20 @@ describe('App', () => {
     render(<App />);
     expect(screen.getByLabelText('YAML').value).toBe('name: Ryan');
     expect(screen.getByLabelText('JSON').value).toBe('{"a":1}');
+  });
+
+  it('keeps working when the text does not fit in localStorage', () => {
+    render(<App />);
+    const yaml = screen.getByLabelText('YAML');
+    fireEvent.change(yaml, { target: { value: 'old: 1' } });
+    vi.spyOn(Object.getPrototypeOf(localStorage), 'setItem').mockImplementation(
+      () => {
+        throw new DOMException('Storage is full', 'QuotaExceededError');
+      }
+    );
+    fireEvent.change(yaml, { target: { value: 'big: 1' } });
+    expect(screen.getByLabelText('YAML').value).toBe('big: 1');
+    expect(localStorage.getItem('yamlInput')).toBeNull();
   });
 
   it('shows the app version and build date', () => {

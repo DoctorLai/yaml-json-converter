@@ -50,4 +50,11 @@ describe('YAML ↔ JSON converter', () => {
     const parsed = JSON.parse(convertYamlToJson(yamlStr));
     expect(parsed).toEqual({ server: { host: 'localhost', ports: [80, 443] } });
   });
+
+  it('merges `<<` keys, keeping values the mapping sets itself', () => {
+    const yamlStr =
+      'base: &base\n  image: node\n  tty: true\nweb:\n  <<: *base\n  tty: false';
+    const parsed = JSON.parse(convertYamlToJson(yamlStr));
+    expect(parsed.web).toEqual({ image: 'node', tty: false });
+  });
 });

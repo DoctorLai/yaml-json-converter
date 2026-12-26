@@ -1,4 +1,8 @@
 /* Base App styles */
+body {
+  margin: 0;
+}
+
 .app {
   background-color: #ffffff;
   color: #000000;
@@ -125,7 +129,7 @@ button {
 
 /* Footer styles */
 footer {
-  text-align: left;
+  text-align: start;
   margin-top: 2rem;
   font-size: 1rem;
 }
@@ -135,10 +139,14 @@ footer p {
   color: #555;
 }
 
+.app.dark footer p {
+  color: #bbb;
+}
+
 footer a {
   text-decoration: none;
   font-weight: bold;
-  color: #007bff;
+  color: #0069d9;
 }
 
 footer a:hover {
@@ -161,5 +169,5 @@ footer a.link {
 /* Build/version stamp */
 .version {
   font-size: 0.8rem;
-  opacity: 0.7;
+  opacity: 0.85;
 }

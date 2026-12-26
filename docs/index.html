@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>YAML to JSON Tutorial: How to Convert and Fix Errors</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn how to convert YAML to JSON and JSON to YAML, what changes between the formats, which values need quotes, and how to fix common errors."
+    />
+    <meta
+      name="keywords"
+      content="YAML to JSON tutorial, how to convert YAML to JSON, how to convert JSON to YAML, YAML vs JSON, YAML quotes, YAML parse error"
+    />
+    <link
+      rel="canonical"
+      href="https://doctorlai.github.io/yaml-json-converter/docs/"
+    />
+    <link rel="stylesheet" href="/src/App.css" />
+    <style>
+      main,
+      footer {
+        max-width: 45rem;
+        margin-inline: auto;
+      }
+
+      li,
+      p {
+        line-height: 1.5;
+      }
+
+      pre {
+        overflow-x: auto;
+        padding: 0.75rem;
+        border: 1px solid #888;
+        border-radius: 4px;
+      }
+
+      table {
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 0.4rem 0.75rem;
+        border: 1px solid #888;
+        text-align: left;
+      }
+
+      td code {
+        overflow-wrap: anywhere;
+      }
+
+      .dark main a {
+        color: #ffd54f;
+      }
+    </style>
+  </head>
+  <body class="app">
+    <script>
+      // Match the theme chosen in the app.
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.body.classList.add('dark');
+      }
+    </script>
+    <main>
+      <h1>YAML and JSON tutorial</h1>
+      <p>
+        YAML and JSON are two ways to write the same data. Docker Compose and
+        GitHub Actions use YAML files. Most web APIs send JSON. This page shows
+        how to convert between them, what changes, and how to fix errors.
+        <a href="../">Open the converter</a>
+      </p>
+
+      <h2>Convert YAML to JSON</h2>
+      <ol>
+        <li>
+          Open the <a href="../">converter</a> and type or paste your YAML into
+          the <strong>YAML</strong> box.
+        </li>
+        <li>
+          Select <strong>Convert to JSON →</strong>. The result replaces the
+          text in the <strong>JSON</strong> box.
+        </li>
+        <li>Select <strong>Copy</strong> above the result.</li>
+      </ol>
+      <p>
+        To convert JSON to YAML, paste your JSON into the
+        <strong>JSON</strong> box and select <strong>← Convert to YAML</strong>.
+      </p>
+
+      <h2>The same data in both formats</h2>
+      <p>
+        YAML shows structure with indentation, and a dash starts each list item:
+      </p>
+      <pre><code># Web server settings
+server:
+  host: localhost
+  secure: true
+  ports:
+    - 80
+    - 443</code></pre>
+      <p>JSON uses braces, brackets, commas, and double quotes:</p>
+      <pre><code>{
+  "server": {
+    "host": "localhost",
+    "secure": true,
+    "ports": [
+      80,
+      443
+    ]
+  }
+}</code></pre>
+
+      <h2>What changes when you convert</h2>
+      <ul>
+        <li>
+          Comments are removed, because JSON has none. Converting back does not
+          restore them, so keep your original YAML.
+        </li>
+        <li>
+          Anchors (<code>&amp;name</code>), aliases (<code>*name</code>), and
+          merge keys (<code>&lt;&lt;</code>) are replaced by the data they point
+          to.
+        </li>
+        <li>
+          Dates such as <code>2024-01-31</code> become text, because JSON has no
+          date type.
+        </li>
+      </ul>
+
+      <h2>Which values need quotes</h2>
+      <p>YAML reads unquoted digits as a number, which can change them:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>YAML</th>
+            <th>JSON</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>zip: 01234</code></td>
+            <td><code>"zip": 1234</code></td>
+          </tr>
+          <tr>
+            <td><code>version: 1.10</code></td>
+            <td><code>"version": 1.1</code></td>
+          </tr>
+          <tr>
+            <td><code>id: 12345678901234567890</code></td>
+            <td><code>"id": 12345678901234567000</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Put quotes around ZIP codes, version numbers, and long IDs to keep them
+        as they are: <code>zip: "01234"</code> becomes
+        <code>"zip": "01234"</code>. Quote long IDs in JSON too, because numbers
+        with more than 15 digits can be rounded in either direction.
+      </p>
+      <p>
+        The words <code>true</code> and <code>false</code> are booleans.
+        <code>yes</code>, <code>no</code>, <code>on</code>, and
+        <code>off</code> stay as text here, but some other tools, such as
+        PyYAML, read them as booleans.
+      </p>
+
+      <h2>Fix common errors</h2>
+      <p>
+        Most YAML error messages include the line and column of the problem:
+        <code>(2:1)</code> means line 2, column 1.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Message</th>
+            <th>What to do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>tab characters must not be used in indentation</td>
+            <td>
+              Indent with spaces. In the converter, the <kbd>Tab</kbd> key
+              inserts two.
+            </td>
+          </tr>
+          <tr>
+            <td>bad indentation of a mapping entry</td>
+            <td>
+              Line up the keys that belong together. Put quotes around a value
+              that contains a colon followed by a space, or that starts with
+              <code>@</code> or <code>%</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>deficient indentation</td>
+            <td>
+              Indent everything inside brackets further than its key, including
+              the closing <code>]</code> or <code>}</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>duplicated mapping key</td>
+            <td>Rename or remove the repeated key.</td>
+          </tr>
+          <tr>
+            <td>expected a single document in the stream, but found more</td>
+            <td>
+              Lines with <code>---</code> separate documents. Convert one
+              document at a time.
+            </td>
+          </tr>
+          <tr>
+            <td>unknown scalar tag</td>
+            <td>
+              Custom tags are not supported. In AWS CloudFormation, write
+              <code>{Ref: Name}</code> instead of <code>!Ref Name</code>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        JSON is stricter than YAML. Use double quotes around keys and text, and
+        remove comments and any comma after the last item.
+      </p>
+
+      <h2>Your data stays on your device</h2>
+      <p>
+        The converter runs in your browser and never sends your YAML or JSON to
+        a server. It remembers your text, language, and theme in this browser
+        for your next visit. Select <strong>Clear</strong> to remove the text.
+      </p>
+
+      <h2>Get help</h2>
+      <p>
+        <a href="https://github.com/DoctorLai/yaml-json-converter/issues"
+          >Report a problem</a
+        >
+        on GitHub. To run or change the converter yourself, read the
+        <a href="https://github.com/DoctorLai/yaml-json-converter#readme"
+          >README</a
+        >.
+      </p>
+    </main>
+    <footer>
+      <p>
+        This page uses Google Analytics and may show Google AdSense ads. Both
+        may use cookies.
+        <a
+          href="https://github.com/DoctorLai/yaml-json-converter/blob/main/PRIVACY.md"
+          >Privacy policy</a
+        >
+        ·
+        <a href="https://www.google.com/settings/ads"
+          >Opt out of personalized ads</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>

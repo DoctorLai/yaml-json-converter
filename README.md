@@ -3,10 +3,13 @@
 <!-- Status -->
 [![CI](https://github.com/DoctorLai/yaml-json-converter/actions/workflows/ci.yaml/badge.svg)](https://github.com/DoctorLai/yaml-json-converter/actions/workflows/ci.yaml)
 [![Test Coverage](https://github.com/DoctorLai/yaml-json-converter/actions/workflows/coverage.yaml/badge.svg)](https://github.com/DoctorLai/yaml-json-converter/actions/workflows/coverage.yaml)
-![JavaScript](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/DoctorLai/yaml-json-converter/badges/javascript.json)
-![Top language](https://img.shields.io/github/languages/top/DoctorLai/yaml-json-converter)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://github.com/prettier/prettier)
 [![License: MIT](https://img.shields.io/github/license/DoctorLai/yaml-json-converter)](./LICENSE)
+![Node](https://img.shields.io/badge/node-%5E22.22.2%20%7C%7C%20%5E24.15%20%7C%7C%20%3E%3D26-5FA04E?logo=node.js&logoColor=white)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
+<details>
+<summary>Repository activity and languages</summary>
 
 <!-- Project activity -->
 ![Last commit](https://img.shields.io/github/last-commit/DoctorLai/yaml-json-converter)
@@ -14,13 +17,17 @@
 ![Repo size](https://img.shields.io/github/repo-size/DoctorLai/yaml-json-converter)
 [![Open issues](https://img.shields.io/github/issues/DoctorLai/yaml-json-converter)](https://github.com/DoctorLai/yaml-json-converter/issues)
 [![Open PRs](https://img.shields.io/github/issues-pr/DoctorLai/yaml-json-converter)](https://github.com/DoctorLai/yaml-json-converter/pulls)
-![Node](https://img.shields.io/badge/node-%5E22.22.2%20%7C%7C%20%5E24.15%20%7C%7C%20%3E%3D26-5FA04E?logo=node.js&logoColor=white)
+
+<!-- Languages -->
+![JavaScript](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/DoctorLai/yaml-json-converter/badges/javascript.json)
+![Top language](https://img.shields.io/github/languages/top/DoctorLai/yaml-json-converter)
 
 <!-- Community -->
 [![Stars](https://img.shields.io/github/stars/DoctorLai/yaml-json-converter?style=social)](https://github.com/DoctorLai/yaml-json-converter/stargazers)
 [![Forks](https://img.shields.io/github/forks/DoctorLai/yaml-json-converter?style=social)](https://github.com/DoctorLai/yaml-json-converter/network/members)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/yaml-json-converter?style=social)](https://github.com/DoctorLai/yaml-json-converter/watchers)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
+</details>
 
 A simple, fast, **fully client-side** web tool to convert **YAML → JSON** and
 **JSON → YAML**. Built with React + Vite, it runs entirely in your browser —
@@ -35,7 +42,8 @@ type ever leaves your device.
   right-to-left (RTL) support.
 - **📋 One-click copy** for each editor, with inline "Copied!" feedback.
 - **🌗 Dark mode** that remembers your preference.
-- **⇥ Tab support** — pressing <kbd>Tab</kbd> inserts spaces instead of moving focus.
+- **⇥ Tab support** — pressing <kbd>Tab</kbd> inserts spaces instead of moving
+  focus. <kbd>Shift</kbd> + <kbd>Tab</kbd> leaves the editor.
 - **📱 Responsive** two-pane layout that stacks on small screens.
 - **🔒 Privacy-friendly** — no backend; your YAML and JSON never leave your
   browser. The live site uses Google Analytics and AdSense; see
@@ -47,7 +55,10 @@ type ever leaves your device.
 
 Try it live: **[doctorlai.github.io/yaml-json-converter](https://doctorlai.github.io/yaml-json-converter/)**
 
-![Screenshot of the YAML to JSON Converter](https://github.com/user-attachments/assets/86d78642-6da0-4ad4-b4df-46e64c1873d0)
+New to YAML or JSON? Read the
+[tutorial](https://doctorlai.github.io/yaml-json-converter/docs/).
+
+![Screenshot of the YAML to JSON Converter](./docs/screenshot.png)
 
 ## Getting Started
 
@@ -110,7 +121,8 @@ Each language has its own page, such as `/fr/`; English is at the root.
 `npm run build` writes them as static HTML with a translated title, description,
 and text, which search engines can read without running JavaScript, and lists
 them in `sitemap.xml`. The root page switches to the visitor's saved or browser
-language.
+language. The tutorial, [`docs/index.html`](./docs/index.html), is published at
+`/docs/` in English only.
 
 Translations live in [`src/lang/`](./src/lang/) — one JSON file per language.
 Want to add or improve a translation? See the
@@ -170,6 +182,7 @@ Contributions of all kinds are welcome! Please read the
 
 ## Documentation & Policies
 
+- 📖 [Tutorial](https://doctorlai.github.io/yaml-json-converter/docs/)
 - 📚 [AI-generated wiki](https://deepwiki.com/DoctorLai/yaml-json-converter)
 - 📝 [Changelog](./CHANGELOG.md)
 - 🤝 [Contributing](./CONTRIBUTING.md)

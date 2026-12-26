@@ -98,6 +98,9 @@ export function resolveLanguage(preferred) {
   const exact = languages.find((l) => l.code.toLowerCase() === lower);
   if (exact) return exact.code;
 
+  // These are Traditional Chinese too, but share only "zh" with "zh-TW".
+  if (/^zh-(hant|hk|mo)\b/.test(lower)) return 'zh-TW';
+
   const base = lower.split('-')[0];
   const baseMatch = languages.find(
     (l) => l.code.toLowerCase().split('-')[0] === base

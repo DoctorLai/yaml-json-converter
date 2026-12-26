@@ -40,6 +40,13 @@ describe('i18n', () => {
     expect(resolveLanguage('zh-CN')).toBe('zh-CN');
   });
 
+  it('resolves Traditional Chinese locales to zh-TW', () => {
+    for (const locale of ['zh-HK', 'zh-MO', 'zh-Hant', 'zh-Hant-HK']) {
+      expect(resolveLanguage(locale)).toBe('zh-TW');
+    }
+    expect(resolveLanguage('zh-Hans-HK')).toBe('zh-CN');
+  });
+
   it('matches a code case-insensitively', () => {
     expect(resolveLanguage('ZH-cn')).toBe('zh-CN');
   });

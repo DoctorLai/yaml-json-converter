@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A static HTML page for each language, such as `/fr/`, with translated text,
   title, and description, a canonical URL, and `hreflang` links. `sitemap.xml`
   lists them all.
+- A [tutorial](https://doctorlai.github.io/yaml-json-converter/docs/) in
+  English, linked from the footer in all 25 languages and listed in
+  `sitemap.xml`.
 
 ### Changed
 
@@ -26,9 +29,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   framework.
 - `.nvmrc` now pins Node 26, the current LTS. Node 20 reached end-of-life in
   April 2026.
+- js-yaml 5 now parses the YAML. Dates such as `2024-01-31` stay as written
+  instead of becoming `2024-01-31T00:00:00.000Z`. A closing `]` or `}` must now
+  be indented further than its key.
 
 ### Fixed
 
+- YAML merge keys (`<<: *name`) are merged again. The js-yaml 5 upgrade had
+  left a literal `"<<"` key in the JSON.
+- Text too large for the browser's `localStorage` no longer blanks the page. It
+  is just not remembered after a reload.
+- <kbd>Shift</kbd> + <kbd>Tab</kbd> now moves focus out of an editor instead of
+  inserting spaces.
+- Browsers set to Hong Kong, Macau, or another Traditional Chinese locale now
+  get Traditional Chinese instead of Simplified Chinese.
+- Footer text and links now have enough contrast in both themes, and the
+  converter is in a `<main>` landmark for screen readers.
+- Dark mode no longer has a white border around the page.
+- In Arabic, Persian, and Hebrew, the footer is now right-aligned and the arrows
+  on the convert buttons point the right way.
 - The Node.js requirement in `package.json` (`engines`), the README, and
   `CONTRIBUTING.md` is now `^22.22.2 || ^24.15.0 || >=26`, which jsdom 31
   needs. It previously said Node 18 or newer.
@@ -45,6 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated dev-only dependencies to fix the 9 vulnerabilities reported by
   `npm audit`. None affected the published site. `@vitest/coverage-v8` now
   matches `vitest`.
+- The CI workflow's `GITHUB_TOKEN` is now read-only.
 
 ## [1.1.0] - 2026-07-12
 
