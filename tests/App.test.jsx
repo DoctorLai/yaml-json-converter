@@ -10,6 +10,7 @@ describe('App', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
   it('renders the converter title', () => {
@@ -218,6 +219,21 @@ describe('App', () => {
     fireEvent.change(yaml, { target: { value: 'big: 1' } });
     expect(screen.getByLabelText('YAML').value).toBe('big: 1');
     expect(localStorage.getItem('yamlInput')).toBeNull();
+  });
+
+  it('works when the browser blocks localStorage', () => {
+    const blocked = () => {
+      throw new DOMException('Access is denied', 'SecurityError');
+    };
+    vi.stubGlobal('localStorage', {
+      getItem: blocked,
+      setItem: blocked,
+      removeItem: blocked,
+    });
+    render(<App />);
+    const yaml = screen.getByLabelText('YAML');
+    fireEvent.change(yaml, { target: { value: 'a: 1' } });
+    expect(yaml.value).toBe('a: 1');
   });
 
   it('shows the app version and build date', () => {

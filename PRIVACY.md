@@ -8,7 +8,7 @@ explains exactly what the application does and does not do with your data.
 ## The Short Version
 
 - The app runs **entirely in your browser**. There is no backend server.
-- Your YAML/JSON input is **never uploaded, transmitted, or stored remotely**.
+- The app **never uploads, transmits, or remotely stores** your YAML/JSON input.
 - The app itself does **not** collect any personal information.
 - The live site loads **Google Analytics** and **Google AdSense**, which may use
   cookies. See [Analytics and Advertising](#analytics-and-advertising).
@@ -18,8 +18,8 @@ explains exactly what the application does and does not do with your data.
 Anything you type or paste into the editors is processed locally in your browser
 to perform the conversion. For convenience, the current contents of the two
 editors are also saved to your browser's `localStorage` so they are restored when
-you reload the page. This data never leaves your device and is never sent over
-the network — use the **Clear** button to remove it at any time.
+you reload the page. The app never sends this data over the network — use the
+**Clear** button to remove it at any time.
 
 ## Local Storage
 
@@ -32,9 +32,9 @@ For convenience, the app stores the following in your browser's `localStorage`:
 | `yamlInput` | Remembers the contents of the YAML editor.  |
 | `jsonInput` | Remembers the contents of the JSON editor.  |
 
-This data never leaves your device, except that a page address such as `/fr/`
-shows the language to GitHub Pages and the Google services below. You can clear
-it at any time via your browser settings.
+The app never sends this data over the network, except that a page address such
+as `/fr/` shows the language to GitHub Pages and the Google services below. You
+can clear it at any time via your browser settings.
 
 ## Analytics and Advertising
 

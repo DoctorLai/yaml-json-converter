@@ -22,35 +22,41 @@ const JSON_PLACEHOLDER = `{
   "hobbies": ["Reading", "Traveling", "Coding"]
 }`;
 
-// Text over the browser's localStorage limit (about 5 MB) is not remembered.
-// Without the catch, React would unmount the app and leave a blank page.
-function saveText(key, text) {
+// Browsers can block localStorage, and limit it to about 5 MB. The app works
+// without it, but an uncaught error would make React leave a blank page.
+function load(key) {
   try {
-    localStorage.setItem(key, text);
+    return localStorage.getItem(key);
   } catch {
+    return null;
+  }
+}
+
+function save(key, value) {
+  try {
+    // Remove first, so a value that does not fit leaves no older one behind.
     localStorage.removeItem(key);
+    localStorage.setItem(key, value);
+  } catch {
+    // Not remembered for the next visit.
   }
 }
 
 export default function App({ pageLanguage }) {
   const [darkMode, setDarkMode] = useState(() => {
     // Load initial value from localStorage
-    const saved = localStorage.getItem('darkMode');
+    const saved = load('darkMode');
     return saved === 'true'; // convert string to boolean
   });
 
   const [language, setLanguage] = useState(() => {
     if (pageLanguage) return pageLanguage;
-    const saved = localStorage.getItem('language');
+    const saved = load('language');
     return resolveLanguage(saved || navigator.language);
   });
 
-  const [yamlInput, setYamlInput] = useState(
-    () => localStorage.getItem('yamlInput') || ''
-  );
-  const [jsonInput, setJsonInput] = useState(
-    () => localStorage.getItem('jsonInput') || ''
-  );
+  const [yamlInput, setYamlInput] = useState(() => load('yamlInput') || '');
+  const [jsonInput, setJsonInput] = useState(() => load('jsonInput') || '');
   const [copied, setCopied] = useState('');
   const copyResetTimer = useRef(null);
 
@@ -59,12 +65,12 @@ export default function App({ pageLanguage }) {
 
   // Save dark mode to localStorage whenever it changes
   useEffect(() => {
-    localStorage.setItem('darkMode', darkMode);
+    save('darkMode', darkMode);
   }, [darkMode]);
 
   // Persist the selected language and keep the document in sync with it
   useEffect(() => {
-    localStorage.setItem('language', language);
+    save('language', language);
     document.documentElement.setAttribute('lang', language);
     document.documentElement.setAttribute('dir', dir);
     document.title = t.title;
@@ -72,11 +78,11 @@ export default function App({ pageLanguage }) {
 
   // Persist the editor contents so they survive a page reload
   useEffect(() => {
-    saveText('yamlInput', yamlInput);
+    save('yamlInput', yamlInput);
   }, [yamlInput]);
 
   useEffect(() => {
-    saveText('jsonInput', jsonInput);
+    save('jsonInput', jsonInput);
   }, [jsonInput]);
 
   // Clear any pending copy-feedback timer when the component unmounts

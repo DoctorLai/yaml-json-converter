@@ -64,9 +64,11 @@ describe('YAML ↔ JSON converter', () => {
       nested += `a${i}: &a${i} [${Array(10).fill(`*a${i - 1}`)}]\n`;
     }
     const longText = `a: &a ${'x'.repeat(100_000)}\nb: [${Array(1000).fill('*a')}]`;
+    // JSON writes each \0 as \u0000, which is six characters.
+    const escaped = `a: &a "${'\\0'.repeat(100_000)}"\nb: [${Array(200).fill('*a')}]`;
     const circular = 'a: &a\n  b: *a';
 
-    for (const yamlStr of [nested, longText, circular]) {
+    for (const yamlStr of [nested, longText, escaped, circular]) {
       expect(() => convertYamlToJson(yamlStr)).toThrow(/too long to show/);
     }
   });
