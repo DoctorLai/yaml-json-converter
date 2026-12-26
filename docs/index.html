@@ -160,15 +160,15 @@ server:
         with more than 15 digits can be rounded in either direction.
       </p>
       <p>
-        Only <code>true</code> and <code>false</code> are booleans here. The
-        words <code>yes</code>, <code>no</code>, <code>on</code>, and
-        <code>off</code> stay as text, but some other tools, such as PyYAML,
-        read them as booleans.
+        The words <code>true</code> and <code>false</code> are booleans.
+        <code>yes</code>, <code>no</code>, <code>on</code>, and
+        <code>off</code> stay as text here, but some other tools, such as
+        PyYAML, read them as booleans.
       </p>
 
       <h2>Fix common errors</h2>
       <p>
-        A YAML error message includes the line and column of the problem:
+        Most YAML error messages include the line and column of the problem:
         <code>(2:1)</code> means line 2, column 1.
       </p>
       <table>
@@ -192,6 +192,13 @@ server:
               Line up the keys that belong together. Put quotes around a value
               that contains a colon followed by a space, or that starts with
               <code>@</code> or <code>%</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>deficient indentation</td>
+            <td>
+              Indent everything inside brackets further than its key, including
+              the closing <code>]</code> or <code>}</code>.
             </td>
           </tr>
           <tr>

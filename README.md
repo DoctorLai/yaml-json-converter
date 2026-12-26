@@ -58,7 +58,7 @@ Try it live: **[doctorlai.github.io/yaml-json-converter](https://doctorlai.githu
 New to YAML or JSON? Read the
 [tutorial](https://doctorlai.github.io/yaml-json-converter/docs/).
 
-![Screenshot of the YAML to JSON Converter](https://github.com/user-attachments/assets/86d78642-6da0-4ad4-b4df-46e64c1873d0)
+![Screenshot of the YAML to JSON Converter](./docs/screenshot.png)
 
 ## Getting Started
 
