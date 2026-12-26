@@ -7,8 +7,8 @@ const schema = CORE_SCHEMA.withTags(mergeTag);
 // freeze the page. GitHub's 11 MB OpenAPI file makes 15 million characters.
 const MAX_JSON_LENGTH = 50_000_000;
 
-// Throws if `data` would be too long as indented JSON. This estimate counts
-// every copy of an alias but builds no text, so even a circular one is quick.
+// Throws if `data` would be too long as indented JSON. It measures one value at
+// a time, counting every copy of an alias, so even a circular one is quick.
 function checkJsonLength(data) {
   let length = 0;
   const pending = [[[data], 0]];
@@ -17,10 +17,10 @@ function checkJsonLength(data) {
     for (const key in node) {
       const value = node[key];
       const isContainer = value !== null && typeof value === 'object';
-      // About 8 characters of quotes, colon, comma, and line break per value.
-      length += 2 * depth + 8 + key.length;
+      // Indentation, the key, and a colon, space, comma, and line break.
+      length += 2 * depth + JSON.stringify(key).length + 4;
       if (isContainer) pending.push([value, depth + 1]);
-      else length += String(value).length;
+      else length += JSON.stringify(value).length;
       if (length > MAX_JSON_LENGTH) {
         throw new Error('the JSON would be too long to show');
       }
