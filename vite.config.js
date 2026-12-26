@@ -9,6 +9,7 @@ const pkg = JSON.parse(
 const siteConfig = JSON.parse(
   readFileSync(new URL('./site.config.json', import.meta.url), 'utf8')
 );
+const base = '/yaml-json-converter/';
 const buildDate = new Date().toISOString().slice(0, 10);
 const define = {
   'process.env': {},
@@ -18,7 +19,7 @@ const define = {
 
 // Single source of truth for both the Vite build and the Vitest test runner.
 export default defineConfig({
-  base: '/yaml-json-converter/',
+  base,
   plugins: [
     react(),
     {
@@ -35,6 +36,7 @@ export default defineConfig({
       enforce: 'post',
       async generateBundle(_, bundle) {
         const { module } = await runnerImport('./src/prerender.jsx', {
+          base,
           define,
         });
         const index = bundle['index.html'];
@@ -47,6 +49,8 @@ export default defineConfig({
   ],
   build: {
     outDir: 'dist',
+    // List new pages in the sitemap too (see src/prerender.jsx).
+    rolldownOptions: { input: ['index.html', 'docs/index.html'] },
   },
   define,
   test: {

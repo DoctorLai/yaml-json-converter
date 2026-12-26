@@ -266,6 +266,9 @@ export default function App({ pageLanguage }) {
           </a>
         </p>
         <p>
+          <a href={`${import.meta.env.BASE_URL}docs/`}>{t.tutorial}</a>
+        </p>
+        <p>
           <a
             href='https://github.com/DoctorLai/yaml-json-converter/blob/main/PRIVACY.md'
             target='_blank'

@@ -48,6 +48,9 @@ type ever leaves your device.
 
 Try it live: **[doctorlai.github.io/yaml-json-converter](https://doctorlai.github.io/yaml-json-converter/)**
 
+New to YAML or JSON? Read the
+[tutorial](https://doctorlai.github.io/yaml-json-converter/docs/).
+
 ![Screenshot of the YAML to JSON Converter](https://github.com/user-attachments/assets/86d78642-6da0-4ad4-b4df-46e64c1873d0)
 
 ## Getting Started
@@ -111,7 +114,8 @@ Each language has its own page, such as `/fr/`; English is at the root.
 `npm run build` writes them as static HTML with a translated title, description,
 and text, which search engines can read without running JavaScript, and lists
 them in `sitemap.xml`. The root page switches to the visitor's saved or browser
-language.
+language. The tutorial, [`docs/index.html`](./docs/index.html), is published at
+`/docs/` in English only.
 
 Translations live in [`src/lang/`](./src/lang/) — one JSON file per language.
 Want to add or improve a translation? See the
@@ -171,6 +175,7 @@ Contributions of all kinds are welcome! Please read the
 
 ## Documentation & Policies
 
+- 📖 [Tutorial](https://doctorlai.github.io/yaml-json-converter/docs/)
 - 📚 [AI-generated wiki](https://deepwiki.com/DoctorLai/yaml-json-converter)
 - 📝 [Changelog](./CHANGELOG.md)
 - 🤝 [Contributing](./CONTRIBUTING.md)

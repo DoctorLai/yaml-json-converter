@@ -4,6 +4,8 @@ Thanks for using **YAML ↔ JSON Converter**! Here is how to get help.
 
 ## 📖 Documentation
 
+- [Tutorial](https://doctorlai.github.io/yaml-json-converter/docs/) — how to
+  convert YAML and JSON, and how to fix common errors.
 - [README](./README.md) — features, installation, and usage.
 - [CONTRIBUTING](./CONTRIBUTING.md) — local setup and development workflow.
 - [AI-generated wiki](https://deepwiki.com/DoctorLai/yaml-json-converter) — a

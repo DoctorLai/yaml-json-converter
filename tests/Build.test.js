@@ -8,7 +8,7 @@ const SITE = 'https://doctorlai.github.io/yaml-json-converter/';
 const pathOf = (code) => (code === 'en' ? '' : `${code}/`);
 
 describe('production build', () => {
-  it('has translated HTML for every language and lists it in the sitemap', async () => {
+  it('has translated HTML for every language and lists every page in the sitemap', async () => {
     const { output } = await build({
       logLevel: 'silent',
       build: { write: false },
@@ -40,11 +40,20 @@ describe('production build', () => {
       expect(root.querySelector('h1').textContent).toBe(t.title);
       expect(root.querySelector('select').value).toBe(code);
       expect(root.textContent).toContain(t.convertToJson);
+      expect(
+        root.querySelector('a[href="/yaml-json-converter/docs/"]').textContent
+      ).toBe(t.tutorial);
     }
 
-    const locations = read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g);
-    expect([...locations].map((match) => match[1])).toEqual(
-      alternates.map(([, url]) => url)
+    const tutorial = new JSDOM(read('docs/index.html')).window.document;
+    expect(tutorial.querySelector('link[rel="canonical"]').href).toBe(
+      `${SITE}docs/`
     );
+
+    const locations = read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g);
+    expect([...locations].map((match) => match[1])).toEqual([
+      ...alternates.map(([, url]) => url),
+      `${SITE}docs/`,
+    ]);
   }, 30_000);
 });

@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A static HTML page for each language, such as `/fr/`, with translated text,
   title, and description, a canonical URL, and `hreflang` links. `sitemap.xml`
   lists them all.
+- A [tutorial](https://doctorlai.github.io/yaml-json-converter/docs/) in
+  English, linked from the footer in all 25 languages and listed in
+  `sitemap.xml`.
 
 ### Changed
 
