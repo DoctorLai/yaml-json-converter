@@ -1,4 +1,7 @@
-import { load, dump } from 'js-yaml';
+import { load, dump, CORE_SCHEMA, mergeTag } from 'js-yaml';
+
+// js-yaml 5 does not merge `<<` keys unless the schema includes mergeTag.
+const schema = CORE_SCHEMA.withTags(mergeTag);
 
 /**
  * Convert a YAML string to a pretty-printed JSON string.
@@ -8,7 +11,7 @@ import { load, dump } from 'js-yaml';
  *   is allowed to propagate so its type and stack trace are preserved.
  */
 export function convertYamlToJson(yamlStr) {
-  const data = load(yamlStr);
+  const data = load(yamlStr, { schema });
   return JSON.stringify(data, null, 2);
 }
 

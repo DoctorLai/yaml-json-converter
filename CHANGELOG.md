@@ -26,9 +26,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   framework.
 - `.nvmrc` now pins Node 26, the current LTS. Node 20 reached end-of-life in
   April 2026.
+- js-yaml 5 now parses the YAML. Dates such as `2024-01-31` stay as written
+  instead of becoming `2024-01-31T00:00:00.000Z`.
 
 ### Fixed
 
+- YAML merge keys (`<<: *name`) are merged again. The js-yaml 5 upgrade had
+  left a literal `"<<"` key in the JSON.
+- Text too large for the browser's `localStorage` no longer blanks the page. It
+  is just not remembered after a reload.
+- <kbd>Shift</kbd> + <kbd>Tab</kbd> now moves focus out of an editor instead of
+  inserting spaces.
+- The footer text is now readable in dark mode.
 - The Node.js requirement in `package.json` (`engines`), the README, and
   `CONTRIBUTING.md` is now `^22.22.2 || ^24.15.0 || >=26`, which jsdom 31
   needs. It previously said Node 18 or newer.

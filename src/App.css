@@ -135,6 +135,10 @@ footer p {
   color: #555;
 }
 
+.app.dark footer p {
+  color: #bbb;
+}
+
 footer a {
   text-decoration: none;
   font-weight: bold;

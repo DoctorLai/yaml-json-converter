@@ -22,6 +22,16 @@ const JSON_PLACEHOLDER = `{
   "hobbies": ["Reading", "Traveling", "Coding"]
 }`;
 
+// Text over the browser's localStorage limit (about 5 MB) is not remembered.
+// Without the catch, React would unmount the app and leave a blank page.
+function saveText(key, text) {
+  try {
+    localStorage.setItem(key, text);
+  } catch {
+    localStorage.removeItem(key);
+  }
+}
+
 export default function App({ pageLanguage }) {
   const [darkMode, setDarkMode] = useState(() => {
     // Load initial value from localStorage
@@ -62,11 +72,11 @@ export default function App({ pageLanguage }) {
 
   // Persist the editor contents so they survive a page reload
   useEffect(() => {
-    localStorage.setItem('yamlInput', yamlInput);
+    saveText('yamlInput', yamlInput);
   }, [yamlInput]);
 
   useEffect(() => {
-    localStorage.setItem('jsonInput', jsonInput);
+    saveText('jsonInput', jsonInput);
   }, [jsonInput]);
 
   // Clear any pending copy-feedback timer when the component unmounts
@@ -116,9 +126,9 @@ export default function App({ pageLanguage }) {
     }
   };
 
-  // Handle Tab key functionality
+  // Handle Tab key functionality. Shift+Tab still moves focus out of the editor.
   const handleTab = (e, type) => {
-    if (e.key === 'Tab') {
+    if (e.key === 'Tab' && !e.shiftKey) {
       e.preventDefault();
 
       const textarea = e.target;

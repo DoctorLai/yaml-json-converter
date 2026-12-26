@@ -35,7 +35,8 @@ type ever leaves your device.
   right-to-left (RTL) support.
 - **📋 One-click copy** for each editor, with inline "Copied!" feedback.
 - **🌗 Dark mode** that remembers your preference.
-- **⇥ Tab support** — pressing <kbd>Tab</kbd> inserts spaces instead of moving focus.
+- **⇥ Tab support** — pressing <kbd>Tab</kbd> inserts spaces instead of moving
+  focus. <kbd>Shift</kbd> + <kbd>Tab</kbd> leaves the editor.
 - **📱 Responsive** two-pane layout that stacks on small screens.
 - **🔒 Privacy-friendly** — no backend; your YAML and JSON never leave your
   browser. The live site uses Google Analytics and AdSense; see
