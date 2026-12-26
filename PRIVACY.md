@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-26_
 
 **YAML ↔ JSON Converter** is designed to be private by default. This document
 explains exactly what the application does and does not do with your data.
@@ -51,7 +51,10 @@ Google may receive your IP address, browser and device details, and the page
 URL. It may use cookies or similar technologies to measure visits and to
 deliver, measure, and personalize ads, subject to applicable consent choices.
 YAML ↔ JSON Converter does not pass the YAML or JSON you convert to these
-services.
+services. Their scripts do run on the same page as the editors, so they could
+technically read what you enter. To convert passwords or other secrets without
+them, [run the app on your own computer](./README.md#installation):
+`npm run dev` loads neither service.
 
 Third-party vendors, including Google, use cookies to serve ads based on your
 prior visits to this website or other websites. Google's use of advertising

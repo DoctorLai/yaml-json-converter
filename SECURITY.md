@@ -40,3 +40,8 @@ The most relevant class of issues is therefore the handling of untrusted input
 [`js-yaml`](https://github.com/nodeca/js-yaml) using the safe `load`/`dump`
 APIs, which do not instantiate arbitrary JavaScript types. YAML whose aliases
 expand into more than about 50 million characters of JSON is rejected.
+
+The live site also loads Google Analytics and AdSense on the same page as the
+editors. This is a known trade-off, and the
+[Privacy Policy](./PRIVACY.md#analytics-and-advertising) explains how to avoid
+it.

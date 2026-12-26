@@ -31,8 +31,8 @@
 
 A simple, fast, **fully client-side** web tool to convert **YAML → JSON** and
 **JSON → YAML**. Built with React + Vite, it runs entirely in your browser —
-paste your data into either editor and convert with a single click. Nothing you
-type ever leaves your device.
+paste your data into either editor and convert with a single click. The converter
+never uploads what you type.
 
 ## Features
 
@@ -45,8 +45,8 @@ type ever leaves your device.
 - **⇥ Tab support** — pressing <kbd>Tab</kbd> inserts spaces instead of moving
   focus. <kbd>Shift</kbd> + <kbd>Tab</kbd> leaves the editor.
 - **📱 Responsive** two-pane layout that stacks on small screens.
-- **🔒 Privacy-friendly** — no backend; your YAML and JSON never leave your
-  browser. The live site uses Google Analytics and AdSense; see
+- **🔒 Privacy-friendly** — no backend; the converter never uploads your YAML or
+  JSON. The live site uses Google Analytics and AdSense; see
   [Analytics and Ads](#analytics-and-ads).
 - **🚀 Automatic deployment** — every push to `main` is deployed to GitHub Pages
   by the [Deploy workflow](./.github/workflows/deploy.yaml).
