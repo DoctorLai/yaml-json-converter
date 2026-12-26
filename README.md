@@ -3,10 +3,13 @@
 <!-- Status -->
 [![CI](https://github.com/DoctorLai/yaml-json-converter/actions/workflows/ci.yaml/badge.svg)](https://github.com/DoctorLai/yaml-json-converter/actions/workflows/ci.yaml)
 [![Test Coverage](https://github.com/DoctorLai/yaml-json-converter/actions/workflows/coverage.yaml/badge.svg)](https://github.com/DoctorLai/yaml-json-converter/actions/workflows/coverage.yaml)
-![JavaScript](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/DoctorLai/yaml-json-converter/badges/javascript.json)
-![Top language](https://img.shields.io/github/languages/top/DoctorLai/yaml-json-converter)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://github.com/prettier/prettier)
 [![License: MIT](https://img.shields.io/github/license/DoctorLai/yaml-json-converter)](./LICENSE)
+![Node](https://img.shields.io/badge/node-%5E22.22.2%20%7C%7C%20%5E24.15%20%7C%7C%20%3E%3D26-5FA04E?logo=node.js&logoColor=white)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
+<details>
+<summary>Repository activity and languages</summary>
 
 <!-- Project activity -->
 ![Last commit](https://img.shields.io/github/last-commit/DoctorLai/yaml-json-converter)
@@ -14,13 +17,17 @@
 ![Repo size](https://img.shields.io/github/repo-size/DoctorLai/yaml-json-converter)
 [![Open issues](https://img.shields.io/github/issues/DoctorLai/yaml-json-converter)](https://github.com/DoctorLai/yaml-json-converter/issues)
 [![Open PRs](https://img.shields.io/github/issues-pr/DoctorLai/yaml-json-converter)](https://github.com/DoctorLai/yaml-json-converter/pulls)
-![Node](https://img.shields.io/badge/node-%5E22.22.2%20%7C%7C%20%5E24.15%20%7C%7C%20%3E%3D26-5FA04E?logo=node.js&logoColor=white)
+
+<!-- Languages -->
+![JavaScript](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/DoctorLai/yaml-json-converter/badges/javascript.json)
+![Top language](https://img.shields.io/github/languages/top/DoctorLai/yaml-json-converter)
 
 <!-- Community -->
 [![Stars](https://img.shields.io/github/stars/DoctorLai/yaml-json-converter?style=social)](https://github.com/DoctorLai/yaml-json-converter/stargazers)
 [![Forks](https://img.shields.io/github/forks/DoctorLai/yaml-json-converter?style=social)](https://github.com/DoctorLai/yaml-json-converter/network/members)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/yaml-json-converter?style=social)](https://github.com/DoctorLai/yaml-json-converter/watchers)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
+</details>
 
 A simple, fast, **fully client-side** web tool to convert **YAML → JSON** and
 **JSON → YAML**. Built with React + Vite, it runs entirely in your browser —
