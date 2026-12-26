@@ -155,7 +155,7 @@ export default function App({ pageLanguage }) {
 
   return (
     <div className={darkMode ? 'app dark' : 'app'} dir={dir}>
-      <div>
+      <main>
         <div className='toolbar'>
           <h1>{t.title}</h1>
           <label className='language-select'>
@@ -232,7 +232,7 @@ export default function App({ pageLanguage }) {
             {darkMode ? `🌞 ${t.lightMode}` : `🌙 ${t.darkMode}`}
           </button>
         </div>
-      </div>
+      </main>
       <footer>
         <p>
           {t.madeWith}{' '}

@@ -30,7 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `.nvmrc` now pins Node 26, the current LTS. Node 20 reached end-of-life in
   April 2026.
 - js-yaml 5 now parses the YAML. Dates such as `2024-01-31` stay as written
-  instead of becoming `2024-01-31T00:00:00.000Z`.
+  instead of becoming `2024-01-31T00:00:00.000Z`. A closing `]` or `}` must now
+  be indented further than its key.
 
 ### Fixed
 
@@ -40,7 +41,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   is just not remembered after a reload.
 - <kbd>Shift</kbd> + <kbd>Tab</kbd> now moves focus out of an editor instead of
   inserting spaces.
-- The footer text is now readable in dark mode.
+- Browsers set to Hong Kong, Macau, or another Traditional Chinese locale now
+  get Traditional Chinese instead of Simplified Chinese.
+- Footer text and links now have enough contrast in both themes, and the
+  converter is in a `<main>` landmark for screen readers.
+- Dark mode no longer has a white border around the page.
+- In Arabic, Persian, and Hebrew, the footer is now right-aligned and the arrows
+  on the convert buttons point the right way.
 - The Node.js requirement in `package.json` (`engines`), the README, and
   `CONTRIBUTING.md` is now `^22.22.2 || ^24.15.0 || >=26`, which jsdom 31
   needs. It previously said Node 18 or newer.
